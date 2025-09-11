@@ -70,8 +70,8 @@ export default function Footer() {
               <div className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 text-primary mt-0.5" />
                 <span className="text-muted-foreground text-sm">
-                  123 Business District,<br />
-                  Mumbai, Maharashtra 400001
+                  MG Rd,Sidhartha Nagar, Labbipet,<br />
+                  Vijayawada, Andhra Pradesh 520010
                 </span>
               </div>
             </div>

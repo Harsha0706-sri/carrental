@@ -9,6 +9,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { cars, carCategories, carBrands } from '@/data/cars';
 import { Filter, Search, SlidersHorizontal } from 'lucide-react';
+import heroImg from '@/assets/hero-bg.jpg';
 
 interface SearchFilters {
   location: string;
@@ -63,13 +64,19 @@ export default function Cars() {
       
       <div className="pt-20">
         {/* Header */}
-        <section className="py-12 bg-muted/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative py-20 overflow-hidden">
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${heroImg})` }}
+          />
+          <div className="absolute inset-0 hero-gradient opacity-40" />
+          
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
                 Browse Our Cars
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg md:text-xl text-white/90">
                 Find the perfect vehicle for your journey from our extensive collection
               </p>
             </div>
