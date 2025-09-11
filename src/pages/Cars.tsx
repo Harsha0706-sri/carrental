@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
@@ -9,12 +10,30 @@ import Footer from '@/components/Footer';
 import { cars, carCategories, carBrands } from '@/data/cars';
 import { Filter, Search, SlidersHorizontal } from 'lucide-react';
 
+interface SearchFilters {
+  location: string;
+  pickupDate: string;
+  returnDate: string;
+  carType: string;
+}
+
 export default function Cars() {
+  const location = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedBrand, setSelectedBrand] = useState('All');
   const [priceRange, setPriceRange] = useState({ min: '', max: '' });
   const [showFilters, setShowFilters] = useState(false);
+
+  // Handle search filters from hero section
+  useEffect(() => {
+    if (location.state?.searchFilters) {
+      const filters = location.state.searchFilters as SearchFilters;
+      if (filters.carType && filters.carType !== 'All') {
+        setSelectedCategory(filters.carType);
+      }
+    }
+  }, [location.state]);
 
   const filteredCars = useMemo(() => {
     return cars.filter((car) => {

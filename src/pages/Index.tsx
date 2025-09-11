@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import SearchBar, { SearchFilters } from '@/components/SearchBar';
@@ -12,11 +12,12 @@ import heroImg from '@/assets/hero-bg.jpg';
 
 const Index = () => {
   const [searchFilters, setSearchFilters] = useState<SearchFilters | null>(null);
+  const navigate = useNavigate();
 
   const handleSearch = (filters: SearchFilters) => {
     setSearchFilters(filters);
-    // Navigate to cars page with filters - for now just log
-    console.log('Search filters:', filters);
+    // Navigate to cars page with filters
+    navigate('/cars', { state: { searchFilters: filters } });
   };
 
   const features = [
@@ -52,7 +53,7 @@ const Index = () => {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${heroImg})` }}
         />
-        <div className="absolute inset-0 hero-gradient opacity-60" />
+        <div className="absolute inset-0 hero-gradient opacity-40" />
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-4xl mx-auto">
@@ -165,6 +166,18 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Fixed Book Now Button */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <Link to="/cars">
+          <Button 
+            size="lg" 
+            className="hero-gradient font-semibold shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-3 rounded-full"
+          >
+            Book Now
+          </Button>
+        </Link>
+      </div>
 
       <Footer />
     </div>

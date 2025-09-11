@@ -15,6 +15,8 @@ import fordEcoSportImg from '@/assets/ford-ecosport.jpg';
 import nissanMagniteImg from '@/assets/nissan-magnite.jpg';
 import marutiErtigaImg from '@/assets/maruti-ertiga.jpg';
 import renaultKwidImg from '@/assets/renault-kwid.jpg';
+import marutiBrezzaImg from '@/assets/maruti-brezza.jpg';
+import toyotaFortunerImg from '@/assets/toyota-fortuner.jpg';
 
 export interface Car {
   id: string;
@@ -322,6 +324,40 @@ export const cars: Car[] = [
     images: [renaultKwidImg],
     features: ['Digital Instrument Cluster', 'Touchscreen MediaNAV', 'Rear Parking Camera', 'Keyless Entry'],
     description: 'Affordable and stylish hatchback ideal for first-time car buyers and city driving.',
+    available: true,
+  },
+  {
+    id: '18',
+    name: 'Maruti Suzuki Vitara Brezza',
+    brand: 'Maruti Suzuki',
+    model: 'Vitara Brezza',
+    year: 2023,
+    category: 'SUV',
+    seats: 5,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    pricePerDay: 3600,
+    image: marutiBrezzaImg,
+    images: [marutiBrezzaImg],
+    features: ['Smart Hybrid Technology', 'Touchscreen Infotainment', 'Reverse Parking Camera', 'Hill Hold Assist'],
+    description: 'Compact SUV with excellent fuel efficiency and modern features perfect for urban adventures.',
+    available: true,
+  },
+  {
+    id: '19',
+    name: 'Toyota Fortuner',
+    brand: 'Toyota',
+    model: 'Fortuner',
+    year: 2023,
+    category: 'SUV',
+    seats: 7,
+    fuelType: 'Diesel',
+    transmission: 'Automatic',
+    pricePerDay: 7500,
+    image: toyotaFortunerImg,
+    images: [toyotaFortunerImg],
+    features: ['4x4 Drive', '7-Seater', 'Premium Interior', 'Off-road Capability', 'Leather Seats'],
+    description: 'Premium 7-seater SUV with exceptional off-road capabilities and luxury features.',
     available: true,
   },
 ];
