@@ -3,6 +3,18 @@ import hyundaiCretaImg from '@/assets/hyundai-creta.jpg';
 import tataNexonImg from '@/assets/tata-nexon.jpg';
 import mahindraTharImg from '@/assets/mahindra-thar.jpg';
 import toyotaInnovaImg from '@/assets/toyota-innova.jpg';
+import hondaCityImg from '@/assets/honda-city.jpg';
+import marutiDzireImg from '@/assets/maruti-dzire.jpg';
+import kiaSeltos  from '@/assets/kia-seltos.jpg';
+import mahindraXUV700Img from '@/assets/mahindra-xuv700.jpg';
+import hyundaiVenueImg from '@/assets/hyundai-venue.jpg';
+import tataAltrozImg from '@/assets/tata-altroz.jpg';
+import volkswagenPoloImg from '@/assets/volkswagen-polo.jpg';
+import skodaRapidImg from '@/assets/skoda-rapid.jpg';
+import fordEcoSportImg from '@/assets/ford-ecosport.jpg';
+import nissanMagniteImg from '@/assets/nissan-magnite.jpg';
+import marutiErtigaImg from '@/assets/maruti-ertiga.jpg';
+import renaultKwidImg from '@/assets/renault-kwid.jpg';
 
 export interface Car {
   id: string;
@@ -119,8 +131,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Automatic',
     pricePerDay: 3200,
-    image: marutiSwiftImg,
-    images: [marutiSwiftImg],
+    image: hondaCityImg,
+    images: [hondaCityImg],
     features: ['Sunroof', 'Automatic Climate Control', 'Push Button Start', 'Rear AC Vents'],
     description: 'Premium sedan with excellent comfort and fuel efficiency for city and highway drives.',
     available: true,
@@ -136,8 +148,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 2800,
-    image: marutiSwiftImg,
-    images: [marutiSwiftImg],
+    image: marutiDzireImg,
+    images: [marutiDzireImg],
     features: ['Touchscreen Infotainment', 'Automatic Climate Control', 'Rear Parking Sensors', 'Airbags'],
     description: 'Compact sedan perfect for comfortable city commuting with great mileage.',
     available: true,
@@ -153,8 +165,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Automatic',
     pricePerDay: 4800,
-    image: hyundaiCretaImg,
-    images: [hyundaiCretaImg],
+    image: kiaSeltos,
+    images: [kiaSeltos],
     features: ['Ventilated Seats', 'Wireless Charging', '10.25" Touchscreen', 'BOSE Sound System'],
     description: 'Feature-rich SUV with premium amenities and sporty design.',
     available: true,
@@ -170,8 +182,8 @@ export const cars: Car[] = [
     fuelType: 'Diesel',
     transmission: 'Automatic',
     pricePerDay: 5800,
-    image: mahindraTharImg,
-    images: [mahindraTharImg],
+    image: mahindraXUV700Img,
+    images: [mahindraXUV700Img],
     features: ['7-Seater', 'ADAS Features', 'Panoramic Sunroof', 'Premium Sound System'],
     description: '7-seater premium SUV with advanced safety features and luxury amenities.',
     available: true,
@@ -187,8 +199,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 3500,
-    image: hyundaiCretaImg,
-    images: [hyundaiCretaImg],
+    image: hyundaiVenueImg,
+    images: [hyundaiVenueImg],
     features: ['Blue Link Connected Car', 'Wireless Charging', 'Cruise Control', 'Air Purifier'],
     description: 'Compact SUV with smart connectivity features and urban-friendly design.',
     available: true,
@@ -204,8 +216,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 2600,
-    image: tataNexonImg,
-    images: [tataNexonImg],
+    image: tataAltrozImg,
+    images: [tataAltrozImg],
     features: ['5-Star Safety Rating', 'Harman Premium Audio', 'Ambient Lighting', 'Digital Instrument Cluster'],
     description: 'Premium hatchback with excellent safety ratings and stylish interiors.',
     available: true,
@@ -221,8 +233,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Automatic',
     pricePerDay: 3300,
-    image: marutiSwiftImg,
-    images: [marutiSwiftImg],
+    image: volkswagenPoloImg,
+    images: [volkswagenPoloImg],
     features: ['TSI Engine', 'Touchscreen Infotainment', 'Rain Sensing Wipers', 'Auto Headlamps'],
     description: 'European premium hatchback with refined driving dynamics and build quality.',
     available: true,
@@ -238,8 +250,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Automatic',
     pricePerDay: 3600,
-    image: marutiSwiftImg,
-    images: [marutiSwiftImg],
+    image: skodaRapidImg,
+    images: [skodaRapidImg],
     features: ['Spacious Boot', '8" Touchscreen', 'Cruise Control', 'Dual Airbags'],
     description: 'Spacious European sedan with premium interiors and reliable performance.',
     available: true,
@@ -255,8 +267,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 3400,
-    image: hyundaiCretaImg,
-    images: [hyundaiCretaImg],
+    image: fordEcoSportImg,
+    images: [fordEcoSportImg],
     features: ['SYNC3 Infotainment', 'Ambient Lighting', 'Reverse Parking Camera', 'Hill Launch Assist'],
     description: 'Compact SUV with American engineering and dynamic driving experience.',
     available: true,
@@ -272,8 +284,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Automatic',
     pricePerDay: 3700,
-    image: hyundaiCretaImg,
-    images: [hyundaiCretaImg],
+    image: nissanMagniteImg,
+    images: [nissanMagniteImg],
     features: ['360° Around View Monitor', 'Wireless Apple CarPlay', 'JBL Audio', 'LED Headlamps'],
     description: 'Stylish compact SUV with premium features at an affordable price.',
     available: true,
@@ -289,8 +301,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 4200,
-    image: toyotaInnovaImg,
-    images: [toyotaInnovaImg],
+    image: marutiErtigaImg,
+    images: [marutiErtigaImg],
     features: ['7-Seater', 'Smart Hybrid Technology', 'Captain Chairs', 'Roof Rails'],
     description: 'Affordable 7-seater MPV perfect for family trips with excellent fuel efficiency.',
     available: true,
@@ -306,8 +318,8 @@ export const cars: Car[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     pricePerDay: 2200,
-    image: marutiSwiftImg,
-    images: [marutiSwiftImg],
+    image: renaultKwidImg,
+    images: [renaultKwidImg],
     features: ['Digital Instrument Cluster', 'Touchscreen MediaNAV', 'Rear Parking Camera', 'Keyless Entry'],
     description: 'Affordable and stylish hatchback ideal for first-time car buyers and city driving.',
     available: true,
