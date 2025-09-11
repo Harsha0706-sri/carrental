@@ -124,6 +124,11 @@ export default function BookCar() {
       
       console.log('Booking data:', { ...formData, car, totalAmount: calculateTotal() });
       
+      // Navigate to orders page after successful booking
+      setTimeout(() => {
+        window.location.href = '/orders';
+      }, 1500);
+      
     } catch (error) {
       toast({
         title: 'Booking Failed',
