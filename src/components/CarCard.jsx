@@ -3,14 +3,9 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Car, Users, Fuel, Settings, Star } from 'lucide-react';
-import { Car as CarType, formatPrice } from '@/data/cars';
+import { formatPrice } from '@/data/cars';
 
-interface CarCardProps {
-  car: CarType;
-  className?: string;
-}
-
-export default function CarCard({ car, className }: CarCardProps) {
+export default function CarCard({ car, className }) {
   return (
     <Card className={`card-hover overflow-hidden ${className}`}>
       <div className="relative">

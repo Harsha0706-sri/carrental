@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { cars, formatPrice, Car } from '@/data/cars';
+import { cars, formatPrice } from '@/data/cars';
 import { 
   ArrowLeft, 
   Users, 
@@ -20,8 +20,8 @@ import {
 } from 'lucide-react';
 
 export default function CarDetails() {
-  const { id } = useParams<{ id: string }>();
-  const [car, setCar] = useState<Car | null>(null);
+  const { id } = useParams();
+  const [car, setCar] = useState(null);
 
   useEffect(() => {
     const foundCar = cars.find(c => c.id === id);

@@ -5,7 +5,7 @@ import mahindraTharImg from '@/assets/mahindra-thar.jpg';
 import toyotaInnovaImg from '@/assets/toyota-innova.jpg';
 import hondaCityImg from '@/assets/honda-city.jpg';
 import marutiDzireImg from '@/assets/maruti-dzire.jpg';
-import kiaSeltos  from '@/assets/kia-seltos.jpg';
+import kiaSeltos from '@/assets/kia-seltos.jpg';
 import mahindraXUV700Img from '@/assets/mahindra-xuv700.jpg';
 import hyundaiVenueImg from '@/assets/hyundai-venue.jpg';
 import tataAltrozImg from '@/assets/tata-altroz.jpg';
@@ -18,25 +18,7 @@ import renaultKwidImg from '@/assets/renault-kwid.jpg';
 import marutiBrezzaImg from '@/assets/maruti-brezza.jpg';
 import toyotaFortunerImg from '@/assets/toyota-fortuner.jpg';
 
-export interface Car {
-  id: string;
-  name: string;
-  brand: string;
-  model: string;
-  year: number;
-  category: 'SUV' | 'Sedan' | 'Hatchback' | 'MPV';
-  seats: number;
-  fuelType: 'Petrol' | 'Diesel' | 'CNG' | 'Electric';
-  transmission: 'Manual' | 'Automatic';
-  pricePerDay: number;
-  image: string;
-  images: string[];
-  features: string[];
-  description: string;
-  available: boolean;
-}
-
-export const cars: Car[] = [
+export const cars = [
   {
     id: '1',
     name: 'Maruti Suzuki Swift',
@@ -85,7 +67,7 @@ export const cars: Car[] = [
     image: tataNexonImg,
     images: [tataNexonImg],
     features: ['5-Star Safety Rating', 'Harman Sound System', 'Digital Cluster', 'Connected Car Tech'],
-    description: 'India\'s safest compact SUV with premium features and excellent build quality.',
+    description: "India's safest compact SUV with premium features and excellent build quality.",
     available: true,
   },
   {
@@ -367,6 +349,6 @@ export const featuredCars = cars.slice(0, 4);
 export const carCategories = ['All', 'SUV', 'Sedan', 'Hatchback', 'MPV'];
 export const carBrands = ['All', 'Maruti Suzuki', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda', 'Kia', 'Volkswagen', 'Skoda', 'Ford', 'Nissan', 'Renault'];
 
-export const formatPrice = (price: number): string => {
+export const formatPrice = (price) => {
   return `₹${price.toLocaleString('en-IN')}/day`;
 };

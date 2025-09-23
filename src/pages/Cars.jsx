@@ -11,13 +11,6 @@ import { cars, carCategories, carBrands } from '@/data/cars';
 import { Filter, Search, SlidersHorizontal } from 'lucide-react';
 import heroImg from '@/assets/hero-bg.jpg';
 
-interface SearchFilters {
-  location: string;
-  pickupDate: string;
-  returnDate: string;
-  carType: string;
-}
-
 export default function Cars() {
   const location = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
@@ -29,7 +22,7 @@ export default function Cars() {
   // Handle search filters from hero section
   useEffect(() => {
     if (location.state?.searchFilters) {
-      const filters = location.state.searchFilters as SearchFilters;
+      const filters = location.state.searchFilters;
       if (filters.carType && filters.carType !== 'All') {
         setSelectedCategory(filters.carType);
       }
@@ -38,11 +31,13 @@ export default function Cars() {
 
   const filteredCars = useMemo(() => {
     return cars.filter((car) => {
-      const matchesSearch = car.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           car.brand.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesSearch =
+        car.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        car.brand.toLowerCase().includes(searchTerm.toLowerCase());
+
       const matchesCategory = selectedCategory === 'All' || car.category === selectedCategory;
       const matchesBrand = selectedBrand === 'All' || car.brand === selectedBrand;
-      
+
       const minPrice = priceRange.min ? parseInt(priceRange.min) : 0;
       const maxPrice = priceRange.max ? parseInt(priceRange.max) : Infinity;
       const matchesPrice = car.pricePerDay >= minPrice && car.pricePerDay <= maxPrice;

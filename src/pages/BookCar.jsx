@@ -8,23 +8,20 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { cars, formatPrice, Car } from '@/data/cars';
+import { cars, formatPrice } from '@/data/cars';
 import { 
   ArrowLeft, 
   Calendar, 
   MapPin, 
   CreditCard,
   CheckCircle,
-  User,
-  Mail,
-  Phone,
-  FileText
+  User
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function BookCar() {
-  const { id } = useParams<{ id: string }>();
-  const [car, setCar] = useState<Car | null>(null);
+  const { id } = useParams();
+  const [car, setCar] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
@@ -43,7 +40,7 @@ export default function BookCar() {
     setCar(foundCar || null);
   }, [id]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
@@ -69,13 +66,12 @@ export default function BookCar() {
     return subtotal + tax;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Basic validation
     const requiredFields = ['fullName', 'email', 'phone', 'licenseId', 'pickupDate', 'returnDate', 'pickupLocation'];
-    const emptyFields = requiredFields.filter(field => !formData[field as keyof typeof formData]);
+    const emptyFields = requiredFields.filter(field => !formData[field]);
 
     if (emptyFields.length > 0) {
       toast({
@@ -87,7 +83,6 @@ export default function BookCar() {
       return;
     }
 
-    // Date validation
     const pickup = new Date(formData.pickupDate);
     const returnDate = new Date(formData.returnDate);
     const today = new Date();
@@ -113,7 +108,6 @@ export default function BookCar() {
       return;
     }
 
-    // Simulate booking process
     try {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
@@ -124,7 +118,6 @@ export default function BookCar() {
       
       console.log('Booking data:', { ...formData, car, totalAmount: calculateTotal() });
       
-      // Navigate to orders page after successful booking
       setTimeout(() => {
         window.location.href = '/orders';
       }, 1500);
@@ -171,7 +164,6 @@ export default function BookCar() {
       <Navbar />
       
       <div className="pt-20">
-        {/* Back Button */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <Link to={`/cars/${car.id}`}>
             <Button variant="ghost" size="sm">
@@ -190,7 +182,6 @@ export default function BookCar() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Booking Form */}
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
@@ -326,14 +317,12 @@ export default function BookCar() {
               </Card>
             </div>
 
-            {/* Booking Summary */}
             <div className="lg:col-span-1">
               <Card className="sticky top-8">
                 <CardHeader>
                   <CardTitle>Booking Summary</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Car Info */}
                   <div className="flex gap-4">
                     <img
                       src={car.image}
@@ -348,7 +337,6 @@ export default function BookCar() {
 
                   <Separator />
 
-                  {/* Rental Details */}
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-sm">
                       <Calendar className="w-4 h-4 text-primary" />
@@ -362,7 +350,6 @@ export default function BookCar() {
 
                   <Separator />
 
-                  {/* Price Breakdown */}
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span>Base Rate ({days} day{days !== 1 ? 's' : ''})</span>
@@ -381,7 +368,6 @@ export default function BookCar() {
 
                   <Separator />
 
-                  {/* Features */}
                   <div className="space-y-2">
                     <h4 className="font-medium">Included Features:</h4>
                     <div className="space-y-1">
@@ -394,7 +380,6 @@ export default function BookCar() {
                     </div>
                   </div>
 
-                  {/* Security Info */}
                   <div className="bg-muted/50 p-3 rounded-lg">
                     <div className="flex items-start gap-2">
                       <CreditCard className="w-4 h-4 text-primary mt-0.5" />

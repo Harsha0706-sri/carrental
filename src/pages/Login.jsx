@@ -20,18 +20,17 @@ export default function Login() {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Basic validation
     if (!formData.email || !formData.password) {
       toast({
         title: 'Error',
@@ -42,7 +41,6 @@ export default function Login() {
       return;
     }
 
-    // Supabase authentication
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email: formData.email,
@@ -60,8 +58,6 @@ export default function Login() {
           title: 'Login Successful!',
           description: 'Welcome back to RentCar.',
         });
-        
-        // Redirect to main page
         navigate('/');
       }
     } catch (error) {
@@ -133,11 +129,7 @@ export default function Login() {
                       className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0"
                       onClick={() => setShowPassword(!showPassword)}
                     >
-                      {showPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
-                      )}
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </Button>
                   </div>
                 </div>

@@ -16,7 +16,6 @@ import {
   Trash2,
   CheckCircle,
   XCircle,
-  BarChart3,
   TrendingUp
 } from 'lucide-react';
 
@@ -30,28 +29,28 @@ export default function AdminDashboard() {
       value: cars.length,
       icon: <Car className="w-6 h-6" />,
       change: '+2 this month',
-      changeType: 'positive' as const
+      changeType: 'positive'
     },
     {
       title: 'Total Bookings',
       value: 847,
       icon: <Calendar className="w-6 h-6" />,
       change: '+12% this month',
-      changeType: 'positive' as const
+      changeType: 'positive'
     },
     {
       title: 'Active Users',
       value: 1234,
       icon: <Users className="w-6 h-6" />,
       change: '+8% this month',
-      changeType: 'positive' as const
+      changeType: 'positive'
     },
     {
       title: 'Revenue',
       value: '₹2,34,567',
       icon: <DollarSign className="w-6 h-6" />,
       change: '+15% this month',
-      changeType: 'positive' as const
+      changeType: 'positive'
     }
   ];
 
@@ -62,7 +61,7 @@ export default function AdminDashboard() {
     { id: '4', customer: 'Sneha Gupta', car: 'Toyota Innova', date: '2024-01-12', status: 'confirmed', amount: '₹26,000' },
   ];
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status) => {
     switch (status) {
       case 'confirmed':
         return <Badge className="bg-blue-100 text-blue-800">Confirmed</Badge>;

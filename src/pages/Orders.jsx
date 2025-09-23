@@ -16,24 +16,12 @@ import {
   ArrowLeft
 } from 'lucide-react';
 
-interface Order {
-  id: string;
-  carName: string;
-  carImage: string;
-  pickupDate: string;
-  returnDate: string;
-  pickupLocation: string;
-  totalAmount: number;
-  status: 'booked' | 'cancelled' | 'completed';
-  bookingDate: string;
-}
-
 export default function Orders() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState([]);
 
   useEffect(() => {
     // Mock orders data - in real app, this would come from API/database
-    const mockOrders: Order[] = [
+    const mockOrders = [
       {
         id: 'ORD-001',
         carName: 'Toyota Innova Crysta',
@@ -71,7 +59,7 @@ export default function Orders() {
     setOrders(mockOrders);
   }, []);
 
-  const getStatusIcon = (status: string) => {
+  const getStatusIcon = (status) => {
     switch (status) {
       case 'booked':
         return <CheckCircle className="w-4 h-4 text-success" />;
@@ -84,7 +72,7 @@ export default function Orders() {
     }
   };
 
-  const getStatusVariant = (status: string): "default" | "secondary" | "destructive" | "outline" => {
+  const getStatusVariant = (status) => {
     switch (status) {
       case 'booked':
         return 'default';

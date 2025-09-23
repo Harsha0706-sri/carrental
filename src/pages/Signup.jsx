@@ -26,18 +26,17 @@ export default function Signup() {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Basic validation
     if (!formData.fullName || !formData.email || !formData.phone || !formData.password || !formData.confirmPassword) {
       toast({
         title: 'Error',
@@ -78,10 +77,8 @@ export default function Signup() {
       return;
     }
 
-    // Supabase authentication
     try {
       const redirectUrl = `${window.location.origin}/`;
-      
       const { data, error } = await supabase.auth.signUp({
         email: formData.email,
         password: formData.password,
@@ -105,8 +102,6 @@ export default function Signup() {
           title: 'Account Created!',
           description: 'Please check your email to verify your account, then you can login.',
         });
-        
-        // Redirect to login page after successful signup
         setTimeout(() => {
           navigate('/login');
         }, 2000);
@@ -214,11 +209,7 @@ export default function Signup() {
                       className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0"
                       onClick={() => setShowPassword(!showPassword)}
                     >
-                      {showPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
-                      )}
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </Button>
                   </div>
                 </div>
@@ -244,11 +235,7 @@ export default function Signup() {
                       className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     >
-                      {showConfirmPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
-                      )}
+                      {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </Button>
                   </div>
                 </div>
@@ -257,17 +244,13 @@ export default function Signup() {
                   <Checkbox 
                     id="terms" 
                     checked={agreedToTerms}
-                    onCheckedChange={(checked) => setAgreedToTerms(checked as boolean)}
+                    onCheckedChange={(checked) => setAgreedToTerms(checked)}
                   />
                   <Label htmlFor="terms" className="text-sm">
                     I agree to the{' '}
-                    <Link to="/terms" className="text-primary hover:text-primary/80">
-                      Terms of Service
-                    </Link>{' '}
+                    <Link to="/terms" className="text-primary hover:text-primary/80">Terms of Service</Link>{' '}
                     and{' '}
-                    <Link to="/privacy" className="text-primary hover:text-primary/80">
-                      Privacy Policy
-                    </Link>
+                    <Link to="/privacy" className="text-primary hover:text-primary/80">Privacy Policy</Link>
                   </Label>
                 </div>
 

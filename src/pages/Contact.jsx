@@ -21,21 +21,21 @@ export default function Contact() {
   });
   const { toast } = useToast();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e) => {
     setFormData(prev => ({
       ...prev,
       [e.target.name]: e.target.value
     }));
   };
 
-  const handleSelectChange = (value: string) => {
+  const handleSelectChange = (value) => {
     setFormData(prev => ({
       ...prev,
       subject: value
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
@@ -50,16 +50,14 @@ export default function Contact() {
       return;
     }
 
-    // Simulate form submission
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       toast({
         title: 'Message Sent!',
-        description: 'Thank you for contacting us. We\'ll get back to you soon.',
+        description: "Thank you for contacting us. We'll get back to you soon.",
       });
       
-      // Reset form
       setFormData({
         name: '',
         email: '',

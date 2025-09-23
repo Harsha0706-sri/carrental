@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import SearchBar, { SearchFilters } from '@/components/SearchBar';
+import SearchBar from '@/components/SearchBar';
 import CarCard from '@/components/CarCard';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,10 +11,10 @@ import { ArrowRight, CheckCircle, Users, Shield, Clock } from 'lucide-react';
 import heroImg from '@/assets/hero-bg.jpg';
 
 const Index = () => {
-  const [searchFilters, setSearchFilters] = useState<SearchFilters | null>(null);
+  const [searchFilters, setSearchFilters] = useState(null);
   const navigate = useNavigate();
 
-  const handleSearch = (filters: SearchFilters) => {
+  const handleSearch = (filters) => {
     setSearchFilters(filters);
     // Navigate to cars page with filters
     navigate('/cars', { state: { searchFilters: filters } });
