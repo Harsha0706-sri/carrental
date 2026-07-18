@@ -27,8 +27,8 @@
 
   /* Global styles */
   * {
-    border: 1px solid hsl(var(--border));
-  }
+  border-color: hsl(var(--border));
+}
 
   body {
     @apply bg-background text-foreground font-sans;
